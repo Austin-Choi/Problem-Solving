@@ -67,7 +67,9 @@ public class Main {
         // 방문갯수별 출력
         for(int k = 0; k<=C; k++){
             int sum = 0;
-            for(int last = 0; last<=C; last++)
+            // 근데 last를 0부터 굳이 할 필요가없음
+            // 오름차순으로 오락실 번호 방문하니까 마지막 방문 번호는 방문 갯수 이상일때로 제한?
+            for(int last = k; last<=C; last++)
                 sum = (sum + dp[N-1][M-1][last][k]) % MOD;
             sb.append(sum).append(" ");
         }
